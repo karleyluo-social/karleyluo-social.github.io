@@ -102,7 +102,7 @@ img { max-width: 100%; display: block; }
 .cat.linked .chapter::after { content: "Selected for you"; font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white); background: var(--accent); padding: 5px 10px; border-radius: 999px; }
 
 .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 32px); }
-.phones.n4 { grid-template-columns: repeat(4, 1fr); }
+.phones.n4 { grid-template-columns: repeat(var(--n, 4), 1fr); }
 .phone { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 14px; }
 .screen { aspect-ratio: 9 / 16; overflow: hidden; position: relative; border-radius: 30px; border: 7px solid var(--ink); background: #1a1a1a; box-shadow: 0 26px 50px -30px rgba(0,0,0,0.6); }
 .screen::before { content: ""; position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 30%; max-width: 86px; height: 18px; border-radius: 12px; background: var(--ink); z-index: 2; }
@@ -421,11 +421,6 @@ const CATEGORIES = [
   { id: "movement", name: "Movement", accent: "var(--sage)", title: "Curating <em>form.</em>",
     blurb: "Pilates, activewear and the studio, through the eyes of a certified instructor.",
     videos: [
-      { src: "videos/movement-1.mp4", poster: "videos/movement-1.jpg", title: "Cute activewear that isn't leggings", format: "To camera",
-        lead: "A shopping edit of Free People Movement, picked and talked through by an instructor.",
-        shows: ["Green-screen commentary over real product pages", "Prices, ratings and honest reactions to each piece", "A strong text hook in the first second"],
-        why: "Shoppers trust an instructor's eye on activewear. The format browses a whole collection in one minute and sends viewers straight to the product.",
-        greatFor: ["Activewear and athleisure", "Studio and lounge sets", "Retailers with a large catalog"] },
       { src: "videos/movement-2.mp4", preview: "videos/movement-2-preview.mp4", poster: "videos/movement-2.jpg", title: "Pilates princess", format: "In motion",
         lead: "A playful mat flow with a cheeky on-screen hook.",
         shows: ["Real Pilates movement from a certified instructor", "Humor and personality layered on a workout"],
@@ -455,6 +450,11 @@ const CATEGORIES = [
         shows: ["Activewear and everyday clothes in one video", "A natural, real-life routine"],
         why: "Showing a product before and after the studio proves it fits into a real day.",
         greatFor: ["Activewear and athleisure", "Everyday basics", "Shoes and accessories"] },
+      { src: "videos/movement-1.mp4", poster: "videos/movement-1.jpg", title: "Cute activewear that isn't leggings", format: "To camera",
+        lead: "A shopping edit of Free People Movement, picked and talked through by an instructor.",
+        shows: ["Green-screen commentary over real product pages", "Prices, ratings and honest reactions to each piece", "A strong text hook in the first second"],
+        why: "Shoppers trust an instructor's eye on activewear. The format browses a whole collection in one minute and sends viewers straight to the product.",
+        greatFor: ["Activewear and athleisure", "Studio and lounge sets", "Retailers with a large catalog"] },
       { src: "videos/fashion-4.mp4", preview: "videos/fashion-4-preview.mp4", poster: "videos/fashion-4.jpg", title: "Vintage finds: the heels", format: "Styling",
         lead: "A vintage shoe edit, from strappy sandals to statement boots, with my shopping guide.",
         shows: ["Shoes up close, styled and on foot", "Talking through what makes each find special"],
@@ -580,7 +580,7 @@ CATEGORIES.forEach(c => {
       <div class="chapter"><b>${num}</b><span class="cap">${c.name}</span></div>
       <div class="right"><h3 class="hd">${c.title}</h3><p>${c.blurb}</p></div>
     </div>
-    <div class="phones${shown.length === 4 ? " n4" : ""}">${shown.map(([v, i], k) => `
+    <div class="phones${shown.length >= 4 ? " n4" : ""}" style="--n:${shown.length}">${shown.map(([v, i], k) => `
       <button class="phone" type="button" data-cat="${c.id}" data-i="${i}" aria-label="Open ${v.title}">
         <div class="screen">${screenHTML(v)}</div>
         <div class="meta"><span class="n">${num}.${k + 1}</span><b>${v.title}</b><span>${v.format}</span></div>
