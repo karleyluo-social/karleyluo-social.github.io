@@ -401,7 +401,7 @@ footer .mark { font-family: var(--display); font-size: 20px; letter-spacing: 0.0
 const EMAIL = "karleyluo.social@gmail.com";
 const CHAT_LINK = "";
 /* While building: true shows "Video coming" frames. At launch: false hides them, and rows with no videos disappear. */
-const SHOW_PLACEHOLDERS = true;
+const SHOW_PLACEHOLDERS = false;
 
 /* Photos for "The life" strip */
 const LIFE = [
@@ -431,11 +431,16 @@ const CATEGORIES = [
         shows: ["Real Pilates movement from a certified instructor", "Humor and personality layered on a workout"],
         why: "Pairing a relatable joke with real movement makes fitness content shareable, not just aspirational.",
         greatFor: ["Activewear and sports bras", "Mats, grip socks and Pilates props", "Studios and fitness apps"] },
-      { src: "", title: "Reformer flow", format: "In motion",
-        lead: "A short reformer sequence, shot beautifully.",
-        shows: ["How a piece moves and holds up mid-workout", "A real studio, not a staged set"],
-        why: "Movement proves performance claims better than a flat lay, and it comes from someone who teaches.",
-        greatFor: ["Activewear and sports bras", "Pilates equipment", "Recovery tools"] }
+      { src: "videos/movement-3.mp4", preview: "videos/movement-3-preview.mp4", poster: "videos/movement-3.jpg", title: "Reformer flow", format: "In motion",
+        lead: "A reformer moment in a sunlit classical studio, with a cheeky caption.",
+        shows: ["Real reformer work from a certified instructor", "A beautiful studio as the backdrop"],
+        why: "Movement proves performance claims better than a flat lay, and a studio this pretty makes viewers want to book a class.",
+        greatFor: ["Pilates studios", "Activewear and grip socks", "Pilates equipment"] },
+      { src: "videos/movement-4.mp4", preview: "videos/movement-4-preview.mp4", poster: "videos/movement-4.jpg", title: "A day as a Pilates instructor", format: "Day in the life",
+        lead: "Coffee, the commute and teaching, from morning to the studio.",
+        shows: ["A full day with the studio at the center", "Products used naturally along the way"],
+        why: "Day-in-the-life content builds trust in the person behind the recommendation, so viewers follow and come back.",
+        greatFor: ["Pilates and fitness studios", "Activewear and athleisure", "Coffee, wellness and everyday brands"] }
     ] },
   { id: "fashion", name: "Fashion", accent: "var(--rose)", title: "Curating <em>the drape.</em>",
     blurb: "Editorial styling with a vintage eye. Fit, fabric and how a piece really wears.",
@@ -493,8 +498,8 @@ const CATEGORIES = [
         shows: ["Food, candlelight and atmosphere", "A night out viewers want to copy"],
         why: "Restaurant content travels fast and makes viewers want to be there, which is what hospitality and food brands pay for.",
         greatFor: ["Restaurants and hospitality groups", "Luxury and boutique hotels", "Wine and spirits"] },
-      { src: "videos/lifestyle-2.mp4", preview: "videos/lifestyle-2-preview.mp4", poster: "videos/lifestyle-2.jpg", title: "Wine and a photo booth", format: "Montage",
-        lead: "Natural wine, small plates and photo-booth strips, a perfect weeknight.",
+      { src: "videos/lifestyle-2.mp4", preview: "videos/lifestyle-2-preview.mp4", poster: "videos/lifestyle-2.jpg", title: "Retrography", format: "Montage",
+        lead: "Wine, ice cream and photo-booth strips at Retrography on the Lower East Side.",
         shows: ["Food, wine and the moments in between", "Photo strips as a built-in souvenir"],
         why: "Experience content makes viewers want to go, which is exactly what venues and drinks brands pay for.",
         greatFor: ["Wine bars and restaurants", "Boutique hotels and members clubs", "Natural and DTC wine"] },
